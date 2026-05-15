@@ -137,6 +137,71 @@ public class BeerOrderLine extends BaseEntity {
 }
 ```
 
+### 5. Repositories
+
+Create interfaces extending `JpaRepository` for the new entities:
+
+```java
+public interface BeerOrderRepository extends JpaRepository<BeerOrder, Integer> {
+}
+
+public interface BeerOrderLineRepository extends JpaRepository<BeerOrderLine, Integer> {
+}
+```
+
+### 6. Mappers (MapStruct)
+
+Define mappers to convert between Entities and DTOs (DTOs should be created following Guideline 6):
+
+```java
+@Mapper
+public interface BeerOrderMapper {
+    BeerOrderDto beerOrderToBeerOrderDto(BeerOrder beerOrder);
+    
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "createdDate", ignore = true)
+    @Mapping(target = "updateDate", ignore = true)
+    @Mapping(target = "version", ignore = true)
+    BeerOrder beerOrderDtoToBeerOrder(BeerOrderDto beerOrderDto);
+}
+
+@Mapper
+public interface BeerOrderLineMapper {
+    BeerOrderLineDto beerOrderLineToBeerOrderLineDto(BeerOrderLine beerOrderLine);
+    
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "createdDate", ignore = true)
+    @Mapping(target = "updateDate", ignore = true)
+    @Mapping(target = "version", ignore = true)
+    BeerOrderLine beerOrderLineDtoToBeerOrderLine(BeerOrderLineDto beerOrderLineDto);
+}
+```
+
+### 7. Services
+
+Implement services with clear transaction boundaries and constructor injection:
+
+* Define `BeerOrderService` interface with standard CRUD operations.
+* Implement `BeerOrderServiceImpl` using `BeerOrderRepository` and `BeerOrderMapper`.
+* Use `@Transactional(readOnly = true)` for query methods and `@Transactional` for data-modifying methods.
+
+### 8. Controllers
+
+Create REST controllers following Guideline 2 (package-private) and Guideline 7 (REST API principles):
+
+* Endpoint: `/api/v1/beer-orders`
+* Use `ResponseEntity<T>` for all responses.
+* Use `BeerOrderDto` and `BeerOrderLineDto` for requests and responses.
+* Apply `@Valid` for request body validation.
+
+### 9. Tests
+
+Implement tests following Guideline 12 and 13:
+
+* **Integration Tests**: Use `@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)` and Testcontainers for database.
+* **Repository Tests**: Use `@DataJpaTest` for repository layer verification.
+* **Service/Controller Tests**: Ensure full coverage of CRUD operations.
+
 ## Implementation Notes
 
 1. **Lombok Annotations**:
