@@ -1,0 +1,51 @@
+type: object
+description: Data Transfer Object for Beer Order
+properties:
+  id:
+    type: integer
+    format: int32
+    description: Unique identifier of the beer order
+    readOnly: true
+    example: 1
+  version:
+    type: integer
+    format: int32
+    description: Version number for optimistic locking
+    readOnly: true
+    example: 0
+  createdDate:
+    type: string
+    format: date-time
+    description: The date and time when the order was created
+    readOnly: true
+    example: '2023-05-18T10:00:00Z'
+  updateDate:
+    type: string
+    format: date-time
+    description: The date and time when the order was last updated
+    readOnly: true
+    example: '2023-05-18T11:00:00Z'
+  customerRef:
+    type: string
+    description: Reference information from the customer
+    example: "Order-12345"
+  paymentAmount:
+    type: number
+    format: double
+    description: Total payment amount for the order
+    minimum: 0.01
+    example: 45.99
+  status:
+    type: string
+    description: Enum status of the order
+    enum: [NEW, PAID, CANCELLED, INPROCESS, COMPLETE]
+    example: "NEW"
+  beerOrderLines:
+    type: array
+    description: List of beer order lines
+    minItems: 1
+    items:
+      $ref: './BeerOrderLineDto.yaml'
+required:
+  - paymentAmount
+  - beerOrderLines

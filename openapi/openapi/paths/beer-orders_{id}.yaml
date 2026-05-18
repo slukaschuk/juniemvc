@@ -1,0 +1,80 @@
+get:
+  tags:
+    - BeerOrder
+  summary: Get a beer order by its ID
+  description: Returns a single beer order based on its unique identifier.
+  operationId: getBeerOrderById
+  security:
+    - api_key: []
+  parameters:
+    - name: id
+      in: path
+      required: true
+      description: The ID of the beer order to retrieve
+      schema:
+        type: integer
+        format: int32
+  responses:
+    '200':
+      description: Beer order found
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/BeerOrderDto.yaml'
+    '404':
+      description: Beer order not found
+put:
+  tags:
+    - BeerOrder
+  summary: Update an existing beer order
+  description: Updates an existing beer order in the system.
+  operationId: updateBeerOrder
+  security:
+    - api_key: []
+  parameters:
+    - name: id
+      in: path
+      required: true
+      description: The ID of the beer order to update
+      schema:
+        type: integer
+        format: int32
+  requestBody:
+    description: Updated beer order data
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../components/schemas/BeerOrderDto.yaml'
+  responses:
+    '200':
+      description: Beer order updated successfully
+      content:
+        application/json:
+          schema:
+            $ref: '../components/schemas/BeerOrderDto.yaml'
+    '400':
+      description: Invalid request body
+    '404':
+      description: Beer order not found
+delete:
+  tags:
+    - BeerOrder
+  summary: Delete a beer order by its ID
+  description: Removes a beer order from the system.
+  operationId: deleteBeerOrder
+  security:
+    - api_key: []
+  parameters:
+    - name: id
+      in: path
+      required: true
+      description: The ID of the beer order to delete
+      schema:
+        type: integer
+        format: int32
+  responses:
+    '204':
+      description: Beer order deleted successfully
+    '404':
+      description: Beer order not found
