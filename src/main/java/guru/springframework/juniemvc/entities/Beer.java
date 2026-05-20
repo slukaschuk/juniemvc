@@ -27,6 +27,7 @@ public class Beer extends BaseEntity {
     private String beerName;
 
     private String beerStyle;
+    private String description;
     private String upc;
     private Integer quantityOnHand;
 

@@ -26,6 +26,7 @@ class BeerRepositoryTest {
         Beer beer = Beer.builder()
                 .beerName("Test Beer")
                 .beerStyle("IPA")
+                .description("Test Description")
                 .upc("123456")
                 .price(new BigDecimal("12.99"))
                 .quantityOnHand(100)
@@ -37,6 +38,7 @@ class BeerRepositoryTest {
         // Then
         assertThat(savedBeer).isNotNull();
         assertThat(savedBeer.getId()).isNotNull();
+        assertThat(savedBeer.getDescription()).isEqualTo("Test Description");
     }
 
     @Test

@@ -23,7 +23,6 @@ import java.util.Optional;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.Matchers.is;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.BDDMockito.given;
@@ -52,6 +51,7 @@ class BeerControllerTest {
                 .id(1)
                 .beerName("Test Beer")
                 .beerStyle("IPA")
+                .description("Test Description")
                 .upc("123456")
                 .price(new BigDecimal("12.99"))
                 .quantityOnHand(100)
@@ -136,7 +136,8 @@ class BeerControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON))
                 .andExpect(jsonPath("$.id", is(1)))
-                .andExpect(jsonPath("$.beerName", is("Test Beer")));
+                .andExpect(jsonPath("$.beerName", is("Test Beer")))
+                .andExpect(jsonPath("$.description", is("Test Description")));
     }
 
     @Test

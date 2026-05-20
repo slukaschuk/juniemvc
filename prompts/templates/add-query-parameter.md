@@ -2,7 +2,7 @@
 Apply the following variables to placeholders in the prompt. Placeholders are denoted by `${variable}` syntax.
 
 # Placeholders Definitions.
-The following key value pairs are used to replace placeholders in the prompt. Format variable defines the variable name and
+The following key value pairs are used to replace placeholders in the prompt. Format variable defines the variable name, and
 value defines the value to replace the placeholder with. Defined as `variable name` = `value` pairs in the following list:
 
 * controller_name = `FooController`
@@ -25,7 +25,7 @@ the OpenAPI documentation should be updated to reflect the changes. Use guidelin
 * A new Spring Data Repository method should be created to support the query parameter in a `findAll` method accepting a
   `Pageable` and the `${parameter_name}` return a `Page<T>`.
 * Excluding the parameter values for `page` and `size` which are required for pagination, logic should be added to allow
-  for any combination of the other parameters to be `null` or empty. For example if there are two values for query
+  for any combination of the other parameters to be `null` or empty. For example, if there are two values for query
   parameters, provide logic for `parameter1` and `parameter2` or only `parameter1` or `parameter2` or if both are `null`
   or empty. This is to allow for the flexibility in combinations of the query parameters.
 * Update the unit tests for the controller, service implementation, and repository to cover the new paging functionality.
