@@ -1,0 +1,34 @@
+title: BeerPatchDto
+type: object
+description: DTO for partial update of a beer.
+properties:
+  beerName:
+    description: "Name of the beer."
+    type: string
+    minLength: 1
+    example: "Mango Even More Jesus"
+  beerStyle:
+    description: "Style of the beer."
+    type: string
+    minLength: 1
+    example: "IPA"
+  description:
+    description: "Detailed description of the beer."
+    type: string
+    example: "A refreshing IPA with citrus notes."
+  upc:
+    description: "Universal Product Code, a 13-digit number assigned to each unique beer product by the Federal Bar Association."
+    type: string
+    example: "0631234567890"
+  quantityOnHand:
+    description: "Quantity of beer currently in stock."
+    type: integer
+    format: int32
+    minimum: 0
+    example: 100
+  price:
+    description: "Price of the beer."
+    type: number
+    format: double
+    exclusiveMinimum: 0
+    example: 12.99

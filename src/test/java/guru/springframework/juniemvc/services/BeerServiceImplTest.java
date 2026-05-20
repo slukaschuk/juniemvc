@@ -3,6 +3,7 @@ package guru.springframework.juniemvc.services;
 import guru.springframework.juniemvc.entities.Beer;
 import guru.springframework.juniemvc.mappers.BeerMapper;
 import guru.springframework.juniemvc.models.BeerDto;
+import guru.springframework.juniemvc.models.BeerPatchDto;
 import guru.springframework.juniemvc.repositories.BeerRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -314,5 +315,58 @@ class BeerServiceImplTest {
 
         // Then
         verify(beerRepository, times(1)).deleteById(1);
+    }
+
+    @Test
+    void patchBeer() {
+        // Given
+        BeerPatchDto patchDto = BeerPatchDto.builder()
+                .beerName("Patched Beer")
+                .build();
+
+        Beer patchedBeer = Beer.builder()
+                .id(1)
+                .beerName("Patched Beer")
+                .beerStyle("IPA")
+                .build();
+
+        BeerDto patchedBeerDto = BeerDto.builder()
+                .id(1)
+                .beerName("Patched Beer")
+                .beerStyle("IPA")
+                .build();
+
+        when(beerRepository.findById(1)).thenReturn(Optional.of(testBeer));
+        doNothing().when(beerMapper).patchBeerFromDto(any(BeerPatchDto.class), any(Beer.class));
+        when(beerRepository.save(any(Beer.class))).thenReturn(patchedBeer);
+        when(beerMapper.beerToBeerDto(any(Beer.class))).thenReturn(patchedBeerDto);
+
+        // When
+        Optional<BeerDto> result = beerService.patchBeer(1, patchDto);
+
+        // Then
+        assertThat(result).isPresent();
+        assertThat(result.get().getBeerName()).isEqualTo("Patched Beer");
+        verify(beerRepository).findById(1);
+        verify(beerMapper).patchBeerFromDto(eq(patchDto), any(Beer.class));
+        verify(beerRepository).save(any(Beer.class));
+    }
+
+    @Test
+    void patchBeerNotFound() {
+        // Given
+        BeerPatchDto patchDto = BeerPatchDto.builder()
+                .beerName("Patched Beer")
+                .build();
+
+        when(beerRepository.findById(1)).thenReturn(Optional.empty());
+
+        // When
+        Optional<BeerDto> result = beerService.patchBeer(1, patchDto);
+
+        // Then
+        assertThat(result).isEmpty();
+        verify(beerRepository).findById(1);
+        verify(beerRepository, never()).save(any(Beer.class));
     }
 }

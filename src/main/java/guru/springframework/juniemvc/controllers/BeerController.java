@@ -1,6 +1,7 @@
 package guru.springframework.juniemvc.controllers;
 
 import guru.springframework.juniemvc.models.BeerDto;
+import guru.springframework.juniemvc.models.BeerPatchDto;
 import guru.springframework.juniemvc.services.BeerService;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.Page;
@@ -10,7 +11,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 import java.util.Optional;
 
 /**
@@ -105,5 +105,18 @@ public class BeerController {
 
         beerService.deleteBeerById(id);
         return ResponseEntity.noContent().build();
+    }
+
+    /**
+     * Patch an existing beer
+     * @param id the beer ID
+     * @param beerPatchDto the partial beer data
+     * @return ResponseEntity with the updated beer if found, or 404 Not Found
+     */
+    @PatchMapping("/{id}")
+    public ResponseEntity<BeerDto> patchBeer(@PathVariable Integer id, @Valid @RequestBody BeerPatchDto beerPatchDto) {
+        return beerService.patchBeer(id, beerPatchDto)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
     }
 }
