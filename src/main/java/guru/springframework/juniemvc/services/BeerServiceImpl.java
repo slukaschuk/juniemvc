@@ -35,12 +35,20 @@ public class BeerServiceImpl implements BeerService {
     }
 
     @Override
-    public Page<BeerDto> getAllBeers(String beerName, Pageable pageable) {
-        // If beerName is null or empty, use an empty string to match all beers
-        String searchName = StringUtils.hasText(beerName) ? beerName : "";
+    public Page<BeerDto> getAllBeers(String beerName, String beerStyle, Pageable pageable) {
+        Page<Beer> beerPage;
 
-        return beerRepository.findAllByBeerNameContainingIgnoreCase(searchName, pageable)
-                .map(beerMapper::beerToBeerDto);
+        if (StringUtils.hasText(beerName) && StringUtils.hasText(beerStyle)) {
+            beerPage = beerRepository.findAllByBeerNameContainingIgnoreCaseAndBeerStyle(beerName, beerStyle, pageable);
+        } else if (StringUtils.hasText(beerName) && !StringUtils.hasText(beerStyle)) {
+            beerPage = beerRepository.findAllByBeerNameContainingIgnoreCase(beerName, pageable);
+        } else if (!StringUtils.hasText(beerName) && StringUtils.hasText(beerStyle)) {
+            beerPage = beerRepository.findAllByBeerStyle(beerStyle, pageable);
+        } else {
+            beerPage = beerRepository.findAll(pageable);
+        }
+
+        return beerPage.map(beerMapper::beerToBeerDto);
     }
 
     @Override
